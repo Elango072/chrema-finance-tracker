@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
+import { ThemeToggle } from '@/components/common/ThemeToggle';
 import { TransactionForm } from '@/components/finance/TransactionForm';
 import { SummaryCards } from '@/components/finance/SummaryCards';
 import { CategoryChart } from '@/components/finance/CategoryChart';
@@ -54,11 +55,14 @@ export default function Dashboard() {
 
       <div className="min-h-screen bg-background">
         <div className="container mx-auto px-4 py-8 max-w-7xl">
-          <div className="mb-8">
-            <h1 className="text-4xl font-bold mb-2">Personal Finance Tracker</h1>
-            <p className="text-muted-foreground">
-              Manage your finances with intelligent insights and recommendations
-            </p>
+          <div className="mb-8 flex items-center justify-between">
+            <div>
+              <h1 className="text-4xl font-bold mb-2">Personal Finance Tracker</h1>
+              <p className="text-muted-foreground">
+                Manage your finances with intelligent insights and recommendations
+              </p>
+            </div>
+            <ThemeToggle />
           </div>
 
           <div className="space-y-6">
