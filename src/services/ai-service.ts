@@ -77,22 +77,22 @@ export async function generateSavingsRecommendations(
 function buildPrompt(summary: FinancialSummary, transactions: Transaction[]): string {
   const recentTransactions = transactions.slice(0, 10);
 
-  return `You are a financial advisor. Analyze the following financial data and provide personalized savings recommendations.
+  return `You are a financial advisor. Analyze the following financial data and provide personalized savings recommendations. All amounts are in Indian Rupees (INR).
 
 Financial Summary:
-- Total Income: $${summary.totalIncome.toFixed(2)}
-- Total Expenses: $${summary.totalExpenses.toFixed(2)}
-- Net Balance: $${summary.netBalance.toFixed(2)}
+- Total Income: ₹${summary.totalIncome.toFixed(2)}
+- Total Expenses: ₹${summary.totalExpenses.toFixed(2)}
+- Net Balance: ₹${summary.netBalance.toFixed(2)}
 
 Top Expense Categories:
 ${summary.expensesByCategory
   .slice(0, 5)
-  .map(cat => `- ${cat.category}: $${cat.amount.toFixed(2)} (${cat.percentage.toFixed(1)}%)`)
+  .map(cat => `- ${cat.category}: ₹${cat.amount.toFixed(2)} (${cat.percentage.toFixed(1)}%)`)
   .join('\n')}
 
 Recent Transactions:
 ${recentTransactions
-  .map(t => `- ${t.date}: ${t.type === 'income' ? '+' : '-'}$${Number(t.amount).toFixed(2)} (${t.category})`)
+  .map(t => `- ${t.date}: ${t.type === 'income' ? '+' : '-'}₹${Number(t.amount).toFixed(2)} (${t.category})`)
   .join('\n')}
 
 Please provide:
