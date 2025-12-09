@@ -165,6 +165,7 @@
 1. Click language dropdown (🌐 icon)
 2. Select your preferred language:
    - Hindi (हिंदी)
+   - Tamil (தமிழ்)
    - Spanish (Español)
    - French (Français)
    - German (Deutsch)

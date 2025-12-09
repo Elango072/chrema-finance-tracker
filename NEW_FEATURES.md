@@ -3,11 +3,12 @@
 ## 🌍 Multi-Language AI Support
 
 ### Feature Description
-The AI-powered savings recommendations now support **10 different languages**, allowing users worldwide to receive financial advice in their preferred language.
+The AI-powered savings recommendations now support **11 different languages**, allowing users worldwide to receive financial advice in their preferred language.
 
 ### Supported Languages
 - **English** - Default
 - **Hindi (हिंदी)** - For Indian users
+- **Tamil (தமிழ்)** - For Tamil-speaking users
 - **Spanish (Español)** - For Spanish-speaking users
 - **French (Français)** - For French-speaking users
 - **German (Deutsch)** - For German-speaking users

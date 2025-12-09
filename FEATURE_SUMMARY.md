@@ -33,8 +33,8 @@ A comprehensive web-based financial management application that helps users trac
 - **Spending Analysis**: AI analyzes your financial patterns
 - **Actionable Tips**: Specific recommendations to improve finances
 - **Savings Estimates**: Projected monthly savings
-- **🌍 Multi-Language Support**: Get advice in 10 languages
-  - English, Hindi, Spanish, French, German
+- **🌍 Multi-Language Support**: Get advice in 11 languages
+  - English, Hindi, Tamil, Spanish, French, German
   - Chinese, Japanese, Arabic, Portuguese, Russian
 
 ### 4. 🔔 Bill Reminders
@@ -317,7 +317,7 @@ A comprehensive web-based financial management application that helps users trac
 ### Application Metrics
 - **Components**: 15+ React components
 - **Database Tables**: 4 (transactions, goals, rewards, bills)
-- **Supported Languages**: 10 languages for AI
+- **Supported Languages**: 11 languages for AI
 - **Color Themes**: 2 (light and dark)
 - **Transaction Categories**: 13 total (5 income, 8 expense)
 - **Goal Categories**: 6 types

@@ -16,6 +16,7 @@ interface AIInsightsProps {
 const LANGUAGES = [
   { value: 'English', label: 'English' },
   { value: 'Hindi', label: 'Hindi (हिंदी)' },
+  { value: 'Tamil', label: 'Tamil (தமிழ்)' },
   { value: 'Spanish', label: 'Spanish (Español)' },
   { value: 'French', label: 'French (Français)' },
   { value: 'German', label: 'German (Deutsch)' },
