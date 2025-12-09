@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Sparkles, Loader2 } from 'lucide-react';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Sparkles, Loader2, Languages } from 'lucide-react';
 import { toast } from 'sonner';
 import { generateSavingsRecommendations } from '@/services/ai-service';
 import type { FinancialSummary, Transaction } from '@/types';
@@ -12,9 +13,23 @@ interface AIInsightsProps {
   transactions: Transaction[];
 }
 
+const LANGUAGES = [
+  { value: 'English', label: 'English' },
+  { value: 'Hindi', label: 'Hindi (हिंदी)' },
+  { value: 'Spanish', label: 'Spanish (Español)' },
+  { value: 'French', label: 'French (Français)' },
+  { value: 'German', label: 'German (Deutsch)' },
+  { value: 'Chinese', label: 'Chinese (中文)' },
+  { value: 'Japanese', label: 'Japanese (日本語)' },
+  { value: 'Arabic', label: 'Arabic (العربية)' },
+  { value: 'Portuguese', label: 'Portuguese (Português)' },
+  { value: 'Russian', label: 'Russian (Русский)' },
+];
+
 export function AIInsights({ summary, transactions }: AIInsightsProps) {
   const [recommendations, setRecommendations] = useState<string>('');
   const [isLoading, setIsLoading] = useState(false);
+  const [selectedLanguage, setSelectedLanguage] = useState<string>('English');
 
   const handleGenerateRecommendations = async () => {
     if (transactions.length === 0) {
@@ -24,7 +39,7 @@ export function AIInsights({ summary, transactions }: AIInsightsProps) {
 
     setIsLoading(true);
     try {
-      const result = await generateSavingsRecommendations(summary, transactions);
+      const result = await generateSavingsRecommendations(summary, transactions, selectedLanguage);
       setRecommendations(result);
     } catch (error) {
       console.error('Error generating recommendations:', error);
@@ -46,6 +61,22 @@ export function AIInsights({ summary, transactions }: AIInsightsProps) {
         </CardDescription>
       </CardHeader>
       <CardContent>
+        <div className="mb-4 flex items-center gap-2">
+          <Languages className="h-4 w-4 text-muted-foreground" />
+          <Select value={selectedLanguage} onValueChange={setSelectedLanguage}>
+            <SelectTrigger className="w-[200px]">
+              <SelectValue placeholder="Select language" />
+            </SelectTrigger>
+            <SelectContent>
+              {LANGUAGES.map((lang) => (
+                <SelectItem key={lang.value} value={lang.value}>
+                  {lang.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+
         {!recommendations && !isLoading && (
           <div className="text-center py-8">
             <p className="text-muted-foreground mb-4">

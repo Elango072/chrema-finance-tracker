@@ -9,6 +9,10 @@ import { CategoryChart } from '@/components/finance/CategoryChart';
 import { TransactionList } from '@/components/finance/TransactionList';
 import { AIInsights } from '@/components/finance/AIInsights';
 import { DateRangeFilter } from '@/components/finance/DateRangeFilter';
+import { BillReminders } from '@/components/finance/BillReminders';
+import { GoalsTracker } from '@/components/finance/GoalsTracker';
+import { RewardsDisplay } from '@/components/finance/RewardsDisplay';
+import { BillManager } from '@/components/finance/BillManager';
 import { transactionApi } from '@/db/api';
 import { calculateFinancialSummary, getDateRange } from '@/lib/financial-utils';
 import type { Transaction } from '@/types';
@@ -71,7 +75,14 @@ export default function Dashboard() {
               onPeriodChange={setSelectedPeriod}
             />
 
+            <BillReminders />
+
             <SummaryCards summary={summary} />
+
+            <div className="grid gap-6 grid-cols-1 xl:grid-cols-2">
+              <GoalsTracker />
+              <RewardsDisplay />
+            </div>
 
             <div className="grid gap-6 grid-cols-1 xl:grid-cols-2">
               <TransactionForm onSuccess={loadTransactions} />
@@ -90,6 +101,8 @@ export default function Dashboard() {
                 data={summary.incomeByCategory}
               />
             </div>
+
+            <BillManager />
 
             <TransactionList
               transactions={transactions}

@@ -10,9 +10,10 @@ interface AIMessage {
 
 export async function generateSavingsRecommendations(
   summary: FinancialSummary,
-  transactions: Transaction[]
+  transactions: Transaction[],
+  language: string = 'English'
 ): Promise<string> {
-  const prompt = buildPrompt(summary, transactions);
+  const prompt = buildPrompt(summary, transactions, language);
 
   const messages: AIMessage[] = [
     {
@@ -74,10 +75,12 @@ export async function generateSavingsRecommendations(
   }
 }
 
-function buildPrompt(summary: FinancialSummary, transactions: Transaction[]): string {
+function buildPrompt(summary: FinancialSummary, transactions: Transaction[], language: string = 'English'): string {
   const recentTransactions = transactions.slice(0, 10);
 
   return `You are a financial advisor. Analyze the following financial data and provide personalized savings recommendations. All amounts are in Indian Rupees (INR).
+
+IMPORTANT: Respond in ${language} language.
 
 Financial Summary:
 - Total Income: ₹${summary.totalIncome.toFixed(2)}
@@ -95,7 +98,7 @@ ${recentTransactions
   .map(t => `- ${t.date}: ${t.type === 'income' ? '+' : '-'}₹${Number(t.amount).toFixed(2)} (${t.category})`)
   .join('\n')}
 
-Please provide:
+Please provide (in ${language}):
 1. A brief analysis of spending patterns (2-3 sentences)
 2. 3-5 specific, actionable recommendations to improve savings
 3. Estimated potential monthly savings if recommendations are followed
