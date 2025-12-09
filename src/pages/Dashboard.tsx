@@ -53,7 +53,7 @@ export default function Dashboard() {
   return (
     <>
       <Helmet>
-        <title>Personal Finance Tracker - Dashboard</title>
+        <title>Chréma - Dashboard</title>
         <meta name="description" content="Track your income and expenses with intelligent insights" />
       </Helmet>
 
@@ -61,7 +61,7 @@ export default function Dashboard() {
         <div className="container mx-auto px-4 py-8 max-w-7xl">
           <div className="mb-8 flex items-center justify-between">
             <div>
-              <h1 className="text-4xl font-bold mb-2">Personal Finance Tracker</h1>
+              <h1 className="text-4xl font-bold mb-2">Chréma</h1>
               <p className="text-muted-foreground">
                 Manage your finances with intelligent insights and recommendations
               </p>
